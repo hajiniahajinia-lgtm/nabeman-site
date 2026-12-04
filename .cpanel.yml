@@ -2,5 +2,4 @@
 deployment:
   tasks:
     - export DEPLOYPATH=/home/azarkham/public_html/
-    - /bin/cp login.php $DEPLOYPATH
     - /bin/cp test-nabeman.html $DEPLOYPATH
