@@ -75,6 +75,7 @@ jobs:
               --exclude-glob '.env.*'
               --exclude-glob 'config.php'
               --exclude-glob 'db.php'
+              --exclude-glob '*/db.php'
               --exclude-glob 'migration_runner.php'
               --exclude-glob 'migration_apply.html'
               --exclude-glob 'backup.php'
