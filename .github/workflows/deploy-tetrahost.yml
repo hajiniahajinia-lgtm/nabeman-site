@@ -33,7 +33,6 @@ jobs:
           set -eu
           if [ ! -f index.php ] && [ ! -f index.html ]; then
             echo 'STOP: No index.php or index.html found in repository root.'
-            echo 'Sync the current live Nabeman site files from Tetrahost before deploying.'
             exit 1
           fi
 
@@ -42,7 +41,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y lftp
 
-      - name: Upload files without deleting remote files
+      - name: Upload production files without deleting remote files
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
           FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
@@ -55,7 +54,7 @@ jobs:
           test -n "$FTP_PASSWORD"
           test -n "$FTP_REMOTE_DIR"
 
-          # Upload only; intentionally no --delete. Existing remote files are not removed.
+          # Upload only. Never delete existing remote files.
           lftp -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER" -e "
             set ftp:ssl-allow yes;
             set ftp:ssl-protect-data yes;
@@ -63,14 +62,26 @@ jobs:
               --exclude-glob .git/
               --exclude-glob .github/
               --exclude-glob docs/
+              --exclude-glob tests/
+              --exclude-glob migrations/
               --exclude-glob README.md
               --exclude-glob '*.sql'
               --exclude-glob '*.zip'
               --exclude-glob '*.bak'
+              --exclude-glob '*.log'
+              --exclude-glob '*.md'
+              --exclude-glob '*.txt'
               --exclude-glob '.env'
               --exclude-glob '.env.*'
               --exclude-glob 'config.php'
               --exclude-glob 'db.php'
+              --exclude-glob 'migration_runner.php'
+              --exclude-glob 'migration_apply.html'
+              --exclude-glob 'backup.php'
+              --exclude-glob 'full_backup.php'
+              --exclude-glob 'test*.php'
+              --exclude-glob 'profile_exam.php'
+              --exclude-glob 'test-nabeman.html'
               ./ '$FTP_REMOTE_DIR';
             bye
           "
