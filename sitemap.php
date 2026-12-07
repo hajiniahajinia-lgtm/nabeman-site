@@ -2,11 +2,11 @@
 declare(strict_types=1);
 
 header('Content-Type: application/xml; charset=UTF-8');
-header('X-Robots-Tag: noindex');
-
 $urls = [
-    'https://nabeman.ir/',
+    'https://nabeman.ir',
     'https://nabeman.ir/about.html',
+    'https://nabeman.ir/introduction.html',
+    'https://nabeman.ir/visitor-questions.html',
 ];
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
