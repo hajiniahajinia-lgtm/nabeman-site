@@ -22,6 +22,7 @@ if ($charter_lookup) {
     $charter_lookup->close();
 }
 
+
 // عضویت خودکار کاربران قدیمی نیز از زمان ورود به پروفایل در جامعه مرکزی تضمین می‌شود.
 $central_name = 'دولت عشق';
 $central_lookup = $conn->prepare("SELECT id FROM communities WHERE name=? ORDER BY id ASC LIMIT 1");
