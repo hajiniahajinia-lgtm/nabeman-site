@@ -809,7 +809,6 @@ document.addEventListener('DOMContentLoaded', function () {
         else communitiesContent.appendChild(joinSection);
     }
 });
-});
 </script>
 </body>
 </html>
