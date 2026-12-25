@@ -30,6 +30,7 @@
 - `docs/merge-and-production-readiness.md`
 - `docs/migration-recovery-runbook.md`
 - `docs/migration-safety-audit-2026-11-09.md`
+- `docs/participation-concept-map.md`
 - `docs/repository-structure.md`
 - `docs/tetrahost-deployment.md`
 
